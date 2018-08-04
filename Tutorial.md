@@ -74,9 +74,23 @@ Set handlers.
     );
 ```
 
+Register connect command.
+
+```cpp
+    c->connect();
+```
+
 Run io_context.
 
 ```cpp
     ioc.run();
 }
+```
+
+Actual connection is executed from `ioc.run()`.
+
+Compile it.
+
+```
+clang++ -std=c++14 -I path_to_mqtt_cpp tutorial.cpp -lboost_system -lpthread
 ```
