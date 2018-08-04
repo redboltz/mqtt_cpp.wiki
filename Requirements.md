@@ -1,7 +1,6 @@
 ## Compiler
 
-mqtt_client_cpp requires C++14 compiler. The only feature that mqtt_client_cpp requires C++14 is binary literals. e.g.) 0b00001111
-Some C++11 compiler might support the binary literals.
+mqtt_client_cpp requires C++14 compiler.
 
 ## Boost Libraries
 mqtt_client_cpp requires the Boost Libraries 1.57.0 or later (See #33).
