@@ -92,5 +92,8 @@ Actual connection is executed from `ioc.run()`.
 Compile it.
 
 ```
-clang++ -std=c++14 -I path_to_mqtt_cpp tutorial.cpp -lboost_system -lpthread
+clang++ -std=c++14 -D MQTT_NO_TLS -I path_to_mqtt_cpp tutorial.cpp -lboost_system -lpthread
 ```
+
+This tutorial doesn't use TLS, so defines `MQTT_NO_TLS`.
+
