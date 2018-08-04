@@ -13,5 +13,5 @@ If you want to use TLS features, OpenSSL 1.0.2* is required. See [[Config#mqtt_n
 ## Beast
 If you want to use WebSocket, Beast is required. See [[Config#mqtt_use_ws]]
 
-Update: Since the Boost Libraries version 1.66.0, it contains the Beast.
+**Update:** Since the Boost Libraries version 1.66.0, it contains the Beast.
 
