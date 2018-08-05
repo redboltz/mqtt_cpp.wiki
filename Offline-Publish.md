@@ -47,7 +47,7 @@ int main() {
 
 This code calls `publish_at_least_once` before the connection established.
 
-In order to test the behavior, first, run Simple Subscriber, then run this program.
+In order to test the behavior, first, run [[Simple Subscriber]], then run this program.
 
 Simple Subscriber output:
 
