@@ -14,6 +14,7 @@ int main() {
 
     c->set_client_id("cid2");
     c->set_clean_session(true);
+    c->set_keep_alive_sec(30);
 
     c->set_connack_handler(
         [&c](bool sp, std::uint8_t connack_return_code) {
@@ -72,3 +73,5 @@ int main() {
     ioc.run();
 }
 ```
+
+`test.mosquitto.org` seems to disconnect if the client doesn't send keep alive packet, so `set_keep_alive_sec()` is called.
