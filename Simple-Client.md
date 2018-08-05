@@ -190,8 +190,6 @@ If you choose an unique topic name, retained data is not appeared.
 Here is whole code:
 
 ```cpp
-#define MQTT_NO_TLS
-
 #include <iostream>
 #include <mqtt_client_cpp.hpp>
 
