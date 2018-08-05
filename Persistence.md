@@ -296,12 +296,6 @@ http://redboltz.github.io/contents/mqtt/classmqtt_1_1endpoint.html#a27bcb5ad4b12
     }
 ```
 
-When you compile the code, you need to add `-lleveldb` option.
-
-```cpp
-clang++ -std=c++14 -D MQTT_NO_TLS -I path_to_mqtt_cpp persistent.cpp -lboost_system -lpthread -lleveldb
-```
-
 Here is the whole code:
 
 ```cpp
@@ -492,10 +486,91 @@ int main() {
 }
 ```
 
+When you compile the code, you need to add `-lleveldb` option.
+
+```cpp
+clang++ -std=c++14 -D MQTT_NO_TLS -I path_to_mqtt_cpp persistent.cpp -lboost_system -lpthread -lleveldb
+```
+
 Test the program.
 
 First, run [[Simple Subscriber]].
 
+Then you got the following output:
+
+```
+Connack handler called
+Session Present: false
+Connack Return Code: accepted
+suback received. packet_id: 2
+subscribe success: exactly_once
+```
+
 Run the program.
 
+Then you got the following output:
+
+```
+restore
+Connack handler called
+Session Present: true
+Connack Return Code: accepted
+Do you publish new packet? [y/n]
+```
+
+Press `y` and enter key to publish.
+
+Simple Subscriber output:
+
+```
+publish received. dup: false pos: at_least_once retain: false
+packet_id: 1
+topic_name: mqtt_cpp_topic1
+contents: test1
+```
+
+The program putput:
+
+```
+y
+add:1
+Do you shutdown the process here? [y/n]
+```
+
+Press `y` and enter key. to shutdown.
+
+Then the program is terminated
+
+```
+y
+terminate called without an active exception
+[1]    5371 abort (core dumped)  ./a.out
+```
+
+Then run the program again.
+
+Simple Subscriber output:
+
+```
+publish received. dup: false pos: at_least_once retain: false
+packet_id: 2
+topic_name: mqtt_cpp_topic1
+contents: test1
+```
+
+Enter `n` twice to the program.
+
+```
+restore
+Connack handler called
+Session Present: true
+Connack Return Code: accepted
+Do you publish new packet? [y/n]
+n
+Do you shutdown the process here? [y/n]
+n
+del:1
+puback
+closed
+```
 
