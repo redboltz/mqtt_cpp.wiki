@@ -95,7 +95,7 @@ Implement the contents of connack_handler. Any mqtt operation need to wait estab
     c->set_connack_handler(
         [&c](bool sp, std::uint8_t connack_return_code) {
             std::cout << "Connack handler called" << std::endl;
-            std::cout << "Clean Session: " << std::boolalpha << sp << std::endl;
+            std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
             std::cout << "Connack Return Code: "
                       << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
             if (connack_return_code == mqtt::connect_return_code::accepted) {
@@ -161,7 +161,7 @@ Here is my result:
 
 ```
 Connack handler called
-Clean Session: false
+Session Present: false
 Connack Return Code: accepted
 suback received. packet_id: 1
 subscribe success: at_most_once
@@ -203,7 +203,7 @@ int main() {
     c->set_connack_handler(
         [&c](bool sp, std::uint8_t connack_return_code) {
             std::cout << "Connack handler called" << std::endl;
-            std::cout << "Clean Session: " << std::boolalpha << sp << std::endl;
+            std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
             std::cout << "Connack Return Code: "
                       << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
             if (connack_return_code == mqtt::connect_return_code::accepted) {
