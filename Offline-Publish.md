@@ -21,9 +21,6 @@ int main() {
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
             std::cout << "Connack Return Code: "
                       << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
-            if (connack_return_code == mqtt::connect_return_code::accepted) {
-                c->subscribe("mqtt_cpp_topic1", mqtt::qos::at_most_once);
-            }
             return true;
         }
     );
@@ -33,26 +30,8 @@ int main() {
         }
     );
     c->set_puback_handler(
-        [](std::uint16_t packet_id) {
+        [&c](std::uint16_t packet_id) {
             std::cout << "puback" << std::endl;
-            return true;
-        }
-    );
-
-    c->set_publish_handler(
-        [&c]
-        (std::uint8_t header,
-         boost::optional<std::uint16_t> packet_id,
-         std::string topic_name,
-         std::string contents) {
-            std::cout << "publish received. "
-                      << "dup: " << std::boolalpha << mqtt::publish::is_dup(header)
-                      << " pos: " << mqtt::qos::to_str(mqtt::publish::get_qos(header))
-                      << " retain: " << mqtt::publish::is_retain(header) << std::endl;
-            if (packet_id)
-                std::cout << "packet_id: " << *packet_id << std::endl;
-            std::cout << "topic_name: " << topic_name << std::endl;
-            std::cout << "contents: " << contents << std::endl;
             c->disconnect();
             return true;
         }
@@ -64,4 +43,32 @@ int main() {
 
     ioc.run();
 }
+```
+
+This code calls `publish_at_least_once` before the connection established.
+
+In order to test the behavior, first, run Simple Subscriber, then run this program.
+
+Simple Subscriber output:
+
+```
+Connack handler called
+Session Present: false
+Connack Return Code: accepted
+suback received. packet_id: 2
+subscribe success: exactly_once
+publish received. dup: false pos: at_least_once retain: false
+packet_id: 1
+topic_name: mqtt_cpp_topic1
+contents: test1
+```
+
+This program output:
+
+```
+Connack handler called
+Session Present: true
+Connack Return Code: accepted
+puback
+closed
 ```
