@@ -46,7 +46,7 @@ Some of functions have additional parameter and additional overloads. You can se
 
 ## Receiving message
 
-When you want to receive MQTT v5 message, you need to set v5 handlers. A name of setter function is `set_` with handler type. For example, `connect_handler` setter is `set_connect_handler()`, `v5_connect_handler` setter is `set_v5_connect_handler()`
+When you want to receive MQTT v5 message, you need to set v5 handlers. A name of setter function is `set_` with handler type. For example, `connect_handler` setter is `set_connect_handler()`, `v5_connect_handler` setter is `set_v5_connect_handler()`.
 
 |Handler type|v3.1.1|v5|client|server(broker)|
 |---|---|---|---|---|
@@ -77,3 +77,6 @@ When you want to receive MQTT v5 message, you need to set v5 handlers. A name of
 |v5_auth_handler|-|x|x|x|
 |pingreq_handler|x|x|-|x|
 |pingresp_handler|x|x|x|-|
+
+## Property
+Property is newly introduced feature since MQTT v5.
