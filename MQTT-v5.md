@@ -143,7 +143,7 @@ You can use both non reference types and reference types. If you use reference t
 ### Receiving
 When you want to receive property, you need to use `mqtt::visit()` as follows:
 
-```
+```cpp
     auto c = mqtt::make_sync_client(ios, "localhost", port, mqtt::protocol_version::v5);
 
     // ...
