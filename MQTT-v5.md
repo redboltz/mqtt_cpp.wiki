@@ -44,4 +44,36 @@ If you want to limit accepting connection, then call `set_protocol_version()` wi
 When you send a message e.g.) connect(), publish(), subscribe(), etc..., you can call the same name function both MQTT v5 and MQTT v3.1.1. 
 Some of functions have additional parameter and additional overloads. You can send newly introduced `reason_code` and `property` on MQTT v5.
 
+## Receiving message
 
+When you want to receive MQTT v5 message, you need to set v5 handlers.
+
+|Handler type|v3.1.1|v5|client|server(broker)|
+|---|---|---|---|---|
+|connect_handler|x|-|-|x|
+|connack_handler|x|-|x|-|
+|publish_handler|x|-|x|x|
+|puback_handler|x|-|x|x|
+|pubrec_handler|x|-|x|x|
+|pubrel_handler|x|-|x|x|
+|pubcomp_handler|x|-|x|x|
+|subscribe_handler|x|-|-|x|
+|suback_handler|x|-|x|x|
+|unsubscribe_handler|x|-|-|x|
+|unsuback_handler|x|-|x|x|
+|disconnect_handler|x|-|-|x|
+|v5_connect_handler|-|x|-|x|
+|v5_connack_handler|-|x|x|-|
+|v5_publish_handler|-|x|x|x|
+|v5_puback_handler|-|x|x|x|
+|v5_pubrec_handler|-|x|x|x|
+|v5_pubrel_handler|-|x|x|x|
+|v5_pubcomp_handler|-|x|x|x|
+|v5_subscribe_handler|-|x|-|x|
+|v5_suback_handler|-|x|x|-|
+|v5_unsubscribe_handler|-|x|-|x|
+|v5_unsuback_handler|-|x|x|-|
+|v5_disconnect_handler|-|x|-|x|
+|v5_auth_handler|-|x|x|x|
+|pingreq_handler|x|x|-|x|
+|pingresp_handler|x|x|x|-|
