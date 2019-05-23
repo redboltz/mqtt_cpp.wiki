@@ -16,7 +16,7 @@ int main() {
 Create client.
 
 ```cpp
-    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
 ```
 
 Do client settings.
@@ -195,7 +195,7 @@ Here is whole code:
 
 int main() {
     boost::asio::io_context ioc;
-    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
 
     c->set_client_id("cid1");
     c->set_clean_session(true);
