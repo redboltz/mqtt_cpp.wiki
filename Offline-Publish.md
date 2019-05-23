@@ -10,7 +10,7 @@ Here is the code example:
 
 int main() {
     boost::asio::io_context ioc;
-    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
 
     c->set_client_id("cid1");
     c->set_clean_session(false);
