@@ -7,7 +7,7 @@
    * [[Persistence]]
    * [[MQTT v5]]
  * Advanced topics
-   * [[auto_pub_response]]
+   * [[automatically sending messages]]
    * [[Sync vs Async]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
  * [API Reference](https://redboltz.github.io/contents/mqtt/)
