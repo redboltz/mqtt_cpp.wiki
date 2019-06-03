@@ -1,4 +1,7 @@
-# MQTT publish sequence
+# After connack
+
+# Publish
+## MQTT publish sequence
 MQTT protocol defines the following publish sequence:
 
 * QoS0
@@ -29,4 +32,5 @@ MQTT protocol defines the following publish sequence:
 
 If you implement typical MQTT client application, `auto_pub_response` helps avoiding bothersome implementation. If you implement MQTT broker, you might want to check publish permission. In this case, disabling `auto_pub_response` helps detailed implementation. You can send response messages such as `puback` manually.
 
-
+# Ping
+If you call `set_keep_alive_sec()` or `set_keep_alive_sec_ping_ms()` member functions, then start sending `pingreq` automatically.
