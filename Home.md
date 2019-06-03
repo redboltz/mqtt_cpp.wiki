@@ -8,6 +8,8 @@ Welcome to the mqtt_client_cpp wiki!
    * [[Offline Publish]]
    * [[Persistence]]
    * [[MQTT v5]]
+ * Advanced topics
+   * [[Sync vs Async]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
  * [API Reference](https://redboltz.github.io/contents/mqtt/)
  * [[Naming Rules]]
