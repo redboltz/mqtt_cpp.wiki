@@ -1,4 +1,7 @@
 # After connack
+If a client has the previous connection that set clean_session to false and the client has inflight messages, then the inflight messages are automaticall sent after `connack` message is received.
+
+NOTE: inflight message means `publish` message or `pubrel` message that aren't received the corresponding response messages.
 
 # Publish
 ## MQTT publish sequence
