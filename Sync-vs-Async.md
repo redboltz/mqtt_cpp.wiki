@@ -20,6 +20,6 @@ If the asynchronous function doesn't have the parameter named `life_keeper`, but
 
 * [[automatically sending messages#after-connack]] are send **synchronously**.
 * [[automatically sending messages#publish-response]] are send asynchronously.
-* [[automatically sending messages#pingreq]] are send asynchronously. (since #267 merged)
+* [[automatically sending messages#ping]] are send asynchronously. (since #267 merged)
 
 ## client
