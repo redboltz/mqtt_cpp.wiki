@@ -3,7 +3,7 @@ If a client has the previous connection that set clean_session to false and the 
 
 NOTE: inflight message means `publish` message or `pubrel` message that aren't received the corresponding response messages.
 
-# Publish
+# Publish response
 ## MQTT publish sequence
 MQTT protocol defines the following publish sequence:
 
