@@ -19,7 +19,17 @@ If the asynchronous function doesn't have the parameter named `life_keeper`, but
 [[automatically sending messages]] are send synchronously or asynchronously depends on their type.
 
 * [[automatically sending messages#after-connack]] are send **synchronously**.
+  * It should be asynchronously in the future. The messages are `publish` and/or `pubrel`. They are sent after `connack` message received and before connack handler is called. There is no chance to interrupt message sending API call. So it is safe.
 * [[automatically sending messages#publish-response]] are send asynchronously.
 * [[automatically sending messages#ping]] are send asynchronously. (since #267 merged)
 
-## client
+## client (expert only)
+* `client` can send messages synchronously and/or asynchronously. It is very flexible but user need to care about the following rule.
+  * When async message is sending, async API is called but async_handler is not invoked yet, you cannot call sync APIs. It causes send buffer overwrite problem. See the following table.
+
+||sync sending|async sending|
+|---|---|---|
+|sync call|never happen|dangerous|
+|async call|never happen|no problem|
+
+  * You need to care not only API call but also [[automatically sending messages]].
