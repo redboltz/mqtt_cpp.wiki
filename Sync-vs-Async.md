@@ -16,4 +16,7 @@ How to know that? If the asynchronous function has the parameter named `life_kee
 
 If the asynchronous function doesn't have the parameter named `life_keeper`, but has the parameter named `async_handler`, then capture your life-keeping object into the lambda function that you pass as `async_handler`.
 
+[[automatically sending messages]] are send synchronously or asynchronously depends on their type.
+
+[[automatically sending messages#after-connack]]
 ## client
