@@ -13,6 +13,6 @@ Welcome to the mqtt_client_cpp wiki!
    * [[Sync vs Async]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
  * [API Reference](https://redboltz.github.io/contents/mqtt/)
- * [[Naming Rules]]
+ * [[Coding Rules]]
 
 
