@@ -18,7 +18,7 @@ private:
 } // namespace snake_case
 ```
 
-If condition has an else clause, condition should be positive.
+If condition has an else clause, condition should be positive. This rule is applied not only MACRO but also normal `if-else`.
 
 ```cpp
 // OK
