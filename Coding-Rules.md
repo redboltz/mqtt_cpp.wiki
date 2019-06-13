@@ -17,3 +17,21 @@ private:
 
 } // namespace snake_case
 ```
+
+If condition has an else clause, condition should be positive.
+
+```cpp
+// OK
+#if defined(SOME_CONDITION)
+    // do A
+#else  // defined(SOME_CONDITION)
+    // do B
+#endif // defined(SOME_CONDITION)
+
+// NG
+#if !defined(SOME_CONDITION)
+    // do B
+#else  // !defined(SOME_CONDITION)
+    // do A
+#endif // !defined(SOME_CONDITION)
+```
