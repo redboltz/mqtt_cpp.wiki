@@ -1,5 +1,5 @@
 Welcome to the mqtt_client_cpp wiki!
-
+ * [[News]]
  * [[Requirements]]
  * [[Config]]
  * Tutorial
