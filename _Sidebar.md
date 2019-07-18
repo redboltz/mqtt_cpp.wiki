@@ -1,3 +1,4 @@
+ + [[News]]
  * [[Requirements]]
  * [[Config]]
  * Tutorial
