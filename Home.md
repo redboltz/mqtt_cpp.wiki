@@ -1,4 +1,4 @@
-Welcome to the mqtt_client_cpp wiki!
+Welcome to the mqtt_cpp wiki!
  * [[News]]
  * [[Requirements]]
  * [[Config]]
