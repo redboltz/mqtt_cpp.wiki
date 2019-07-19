@@ -3,7 +3,7 @@
 ## [v5.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v5.0.0) has been released
 It contains many bug fixes and some breaking changes. See https://github.com/redboltz/mqtt_cpp/releases/tag/v5.0.0.
 
-I strongly recommend that preparing the type alias of `mqtt::string_view`. It could change the next major release.
+I strongly recommend that preparing the type alias of `mqtt::string_view`. It could change the next major release. see #320.
 
 See https://github.com/redboltz/mqtt_cpp/blob/v5.0.0/include/mqtt/endpoint.hpp#L165
 
