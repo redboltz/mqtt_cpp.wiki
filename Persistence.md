@@ -111,7 +111,7 @@ int main() {
             char input;
             std::cin >> input;
             if (input == 'y') {
-                c->publish_at_least_once("mqtt_cpp_topic1", "test1");
+                c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_least_once);
             }
             std::cout << "Do you shutdown the process here? [y/n]" << std::endl;
             std::cin >> input;
@@ -398,7 +398,7 @@ int main() {
             char input;
             std::cin >> input;
             if (input == 'y') {
-                c->publish_at_least_once("mqtt_cpp_topic1", "test1");
+                c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_least_once);
             }
             std::cout << "Do you shutdown the process here? [y/n]" << std::endl;
             std::cin >> input;
