@@ -1,5 +1,8 @@
 # News
 
+## [v6.0.1](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.1) has been released
+Fixed `acquired_async_publish_dup()` compile error.
+
 ## [v6.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.0) has been released
 Zero copy receiving functionality has been added. 
 
