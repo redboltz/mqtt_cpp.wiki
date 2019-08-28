@@ -10,7 +10,26 @@ constexpr char const snake_case  = 0b00000010;
 template <typename UpperCamelCase>
 class snake_case {
 public:
-    void snake_case();
+    void snake_case() {
+        if (condition1) {
+            // ...
+        }
+        else {
+            // ...
+        }
+        switch (condition2) {
+        case 1:
+            // ...
+            break;
+        case 2:
+            // ...
+            break;
+        case 3: {
+            int local_variable = 1;
+            // ...
+        } break;
+        }
+    }
 private:
     int snake_case_; // underscore postfix
 };
