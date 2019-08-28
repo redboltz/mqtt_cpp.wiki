@@ -120,7 +120,7 @@ Implement the contents of suback_handler. In this tutorial, publish a message `t
                     std::cout << "subscribe failed" << std::endl;
                 }
             }
-            c->publish_at_most_once("topic1", "test1");
+            c->publish("topic1", "test1", mqtt::qos::at_most_once);
             return true;
         }
     );
@@ -247,7 +247,7 @@ int main() {
                     std::cout << "subscribe failed" << std::endl;
                 }
             }
-            c->publish_at_most_once("topic1", "test1");
+            c->publish("topic1", "test1", mqtt::qos::at_most_once);
             return true;
         }
     );
