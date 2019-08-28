@@ -23,4 +23,4 @@ if: type != push OR branch = master OR branch =~ /^v\d+\.\d+(\.\d+)?(-\S*)?$/
 
 https://github.com/redboltz/mqtt_cpp/blob/eace8dd6aa18a4e432b9dd369e1ee36d08a161dd/.travis.yml#L5
 
-This is a filter that only kick the CI process if pull request is sent. If you comment out it, then any push can kick the CI process. You need to **temporary** commit, and then push it. After CI checked, you remove the temporary commit, and then send the pull request to mqtt_cpp.
+This is a filter that only kick the CI process if pull request is sent. If you comment out it, then any push can kick the CI process. You need to **temporary** commit, and then push it. After CI checking, you remove the temporary commit, and then send the pull request to mqtt_cpp.
