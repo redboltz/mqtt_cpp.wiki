@@ -1,5 +1,8 @@
 # News
 
+## [v6.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.0) has been released
+Zero copy receiving functionality has been added. 
+
 ## [v5.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v5.0.0) has been released
 It contains many bug fixes and some breaking changes. See https://github.com/redboltz/mqtt_cpp/releases/tag/v5.0.0.
 
