@@ -37,7 +37,7 @@ int main() {
         }
     );
 
-    c->publish_at_least_once("mqtt_cpp_topic1", "test1");
+    c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_least_once);
 
     c->connect();
 
@@ -45,7 +45,7 @@ int main() {
 }
 ```
 
-This code calls `publish_at_least_once` before the connection established.
+This code calls `publish` before the connection established.
 
 In order to test the behavior, first, run [[Simple Subscriber]], then run this program.
 
