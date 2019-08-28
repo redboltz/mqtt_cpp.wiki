@@ -44,7 +44,7 @@ int main() {
                     std::cout << "subscribe failed" << std::endl;
                 }
             }
-            c->publish_at_most_once("topic1", "test1");
+            c->publish("topic1", "test1", mqtt::qos::at_most_once);
             return true;
         }
     );
@@ -66,7 +66,7 @@ int main() {
         }
     );
 
-    c->publish_at_least_once("mqtt_cpp_topic1", "test1");
+    c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_least_once);
 
     c->connect();
 
