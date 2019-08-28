@@ -17,6 +17,7 @@ public:
         else {
             // ...
         }
+
         switch (condition2) {
         case 1:
             // ...
