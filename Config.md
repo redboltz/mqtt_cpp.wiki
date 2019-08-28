@@ -18,3 +18,6 @@ If you define MQTT_STD_VARIANT macro, mqtt_cpp use `std::variant` instead of `bo
 If you define MQTT_STD_STRING_VIEW macro, mqtt_cpp use `std::string_view` instead of `boost::string_view`.
 
 Note: If you don't define MQTT_STD_STRING_VIEW and Boost version is less than 1.61.0, then `boost::string_ref` is used.
+
+## MQTT_NS
+If you define MQTT_NS macro with a string, the string is used as the namespace of mqtt_cpp. If you don't define it, then `mqtt` is used as the namespace of mqtt_cpp.
