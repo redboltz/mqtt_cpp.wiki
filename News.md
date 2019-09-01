@@ -1,5 +1,10 @@
 # News
 
+## [v6.0.2](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.2) has been released
+This release contains memory error fix. I strongly recommend updating.
+  * Fixed moved from object access problem.
+  * Fixed unexpected copy fallback of move operations.
+
 ## [v6.0.1](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.1) has been released
 Fixed `acquired_async_publish_dup()` compile error.
 
