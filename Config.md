@@ -21,3 +21,8 @@ Note: If you don't define MQTT_STD_STRING_VIEW and Boost version is less than 1.
 
 ## MQTT_NS
 If you define MQTT_NS macro with a string, the string is used as the namespace of mqtt_cpp. If you don't define it, then `mqtt` is used as the namespace of mqtt_cpp.
+
+## MQTT_USE_DEPRECATED
+mqtt_cpp outputs warning message if you use deprecated functions.
+If you define MQTT_USE_DEPRECATED, then warning message is suppressed.
+Note that deprecated functions will be removed in the future release. So I recommend that use MQTT_USE_DEPRECATED as temporary.
