@@ -24,5 +24,5 @@ If you define MQTT_NS macro with a string, the string is used as the namespace o
 
 ## MQTT_USE_DEPRECATED
 mqtt_cpp outputs warning message if you use deprecated functions.
-If you define MQTT_USE_DEPRECATED, then warning message is suppressed.
+If you define MQTT_USE_DEPRECATED, then warning message is suppressed.  
 Note that deprecated functions will be removed in the future release. So I recommend that use MQTT_USE_DEPRECATED as temporary.
