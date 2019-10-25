@@ -1,7 +1,10 @@
 # Configuration Macros
 
-## MQTT_USE_TLS
+## MQTT_USE_TLS (since v7.0.0)
 If you define MQTT_USE_TLS macro, mqtt_cpp enables TLS features. In order to use TLS features, you need to prepare [OpenSSL](https://www.openssl.org/).
+
+## MQTT_NO_TLS (until v6.x)
+If you define MQTT_NO_TLS macro, mqtt_cpp disables TLS features. So you don't need to prepare [OpenSSL](https://www.openssl.org/).
 
 ## MQTT_USE_WS
 If you define MQTT_USE_WS macro, mqtt_cpp supports WebSocket using [Beast](https://github.com/vinniefalco/Beast).
