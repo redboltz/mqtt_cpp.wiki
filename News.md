@@ -1,4 +1,6 @@
 # News
+## The master branch is now heading to v8.0.0.
+  * The meaning of `connect()` is changed.
 ## [v7.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v7.0.0) has been released
   * QoS, Reason code, and other `std::uint8_t` types are replaced with enum class.
 ## [v6.0.2](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.2) has been released
