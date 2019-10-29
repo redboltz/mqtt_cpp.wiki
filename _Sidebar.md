@@ -12,7 +12,7 @@
    * [[Sync vs Async]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
  * [API Reference](https://redboltz.github.io/contents/mqtt/)
- * [Versioning Policy]
+ * [[Versioning Policy]]
  * How to contribute
    * [[Coding Rules]]
    * [[CI rule]]
