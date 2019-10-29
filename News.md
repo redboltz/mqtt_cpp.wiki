@@ -3,6 +3,8 @@
   * The meaning of `connect()` is changed.
 ## [v7.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v7.0.0) has been released
   * QoS, Reason code, and other `std::uint8_t` types are replaced with enum class.
+## [v6.0.3](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.3) ~ [v6.0.6](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.6) has been released
+  * Fixed bugs.
 ## [v6.0.2](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.2) has been released
 This release contains memory error fix. I strongly recommend updating.
   * Fixed moved from object access problem.
