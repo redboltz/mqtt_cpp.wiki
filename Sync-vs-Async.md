@@ -7,6 +7,21 @@ Synchronous interface uses underlying synchronous interface e.g. Boost.Asio `wri
 
 [[automatically sending messages]] are send synchronously.
 
+### connect error handling
+The `connect()` function do many things.
+ 1. Setup TCP connection.
+ 2. Setup TLS connection (optional)
+ 3. Setup WebSocket connection (optional)
+ 4. Send MQTT connect packet synchronously
+ 5. MQTT connack packet is received asynchronously
+
+ * Until v7.0.0, if error occurred at the step 1 to 5 and after the step 5, then error handler is called.
+ * Since v8.0.0,
+   * if error occurred at the step 1 to 4, 
+     * if connect is called with boost::system::error_code` then set the error code.
+     * Otherwise the exception that holds error_code is thrown.
+   * if error occurred after the step 5, then error handler is called.
+
 ## async_client
 async_client can use asynchronous interface. The asynchronous interfaces are explicitly named. For example, async_publish() is a asynchronous interface.
 Synchronous interface uses underlying asynchronous interface e.g. Boost.Asio `async_write()`. Asynchronous interface function returns immediately. 
@@ -17,6 +32,21 @@ How to know that? If the asynchronous function has the parameter named `life_kee
 If the asynchronous function doesn't have the parameter named `life_keeper`, but has the parameter named `async_handler`, then capture your life-keeping object into the lambda function that you pass as `async_handler`.
 
 [[automatically sending messages]] are send synchronously or asynchronously depends on their type.
+
+### connect error handling
+The `async_connect()` function do many things.
+ 1. Setup TCP connection.
+ 2. Setup TLS connection (optional)
+ 3. Setup WebSocket connection (optional)
+ 4. Send MQTT connect packet asynchronously
+ 5. MQTT connack packet is received asynchronously
+
+ * Until v7.0.0, if error occurred at the step 1 to 5 and after the step 5, then error handler is called.
+ * Since v8.0.0,
+   * if error occurred at the step 1 to 4, 
+     * if async_connect is called with async_handler, then async_handler is called with boost::system::error_code`.
+     * Otherwise, do nothing.
+   * if error occurred after the step 5, then error handler is called.
 
 * [[automatically sending messages#after-connack]] are send **synchronously**.
   * It should be asynchronously in the future. The messages are `publish` and/or `pubrel`. They are sent after `connack` message received and before connack handler is called. There is no chance to interrupt message sending API call. So it is safe.
