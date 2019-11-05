@@ -1,4 +1,8 @@
 # News
+## [v7.0.1](https://github.com/redboltz/mqtt_cpp/releases/tag/v7.0.1) has been released
+  * Fixed packet_id leak on QoS2 publish. (backported) (#541, #542, #543)
+## [v6.0.7](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.7) has been released
+  * Fixed packet_id leak on QoS2 publish. (backported) (#541, #542, #543)
 ## The master branch is now heading to v8.0.0.
   * The meaning of `connect()` is changed.
 ## [v7.0.0](https://github.com/redboltz/mqtt_cpp/releases/tag/v7.0.0) has been released
