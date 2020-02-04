@@ -1,3 +1,5 @@
+## Case, Spacing, braces position, and so on.
+
 ```cpp
 
 #define SNAKE_CASE (1)
@@ -38,6 +40,8 @@ private:
 } // namespace snake_case
 ```
 
+## Don't use negative comparison with else.
+
 If condition has an else clause, condition should be positive. This rule is applied not only MACRO but also normal `if-else`.
 
 ```cpp
@@ -55,3 +59,31 @@ If condition has an else clause, condition should be positive. This rule is appl
     // do A
 #endif // !defined(SOME_CONDITION)
 ```
+
+## Conditional operator vs Lambda expression
+
+Immediate invoking lambda expression is more preferred than conditional operator.
+If the types of return values are different, the lambda expression can declare the return type explicitly.
+
+```cpp
+auto r = [&]() -> int {
+    if (cond1 == 0) {
+        if (cond2 == 0) {
+            return 100;
+        }
+        return 200;
+    }
+    return 300;
+} ();
+```
+
+Equivalent conditional operator. It is complicated.
+
+```cpp
+int r = cond1 == 0 ? cond2 == 0 ? 100
+                                : 200
+                   : 300;
+```
+
+If the expression is simple enough, you can use conditional operator.
+
