@@ -60,3 +60,6 @@ High priority                Low priority
 fatal, error, warning, info, debug, trace
 ```
 
+## Disabling log at the compile time
+See [MQTT_DISABLE_LOG](Config#mqtt_disable_log)
+
