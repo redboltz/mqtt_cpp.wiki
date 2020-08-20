@@ -7,6 +7,7 @@
    * [[Offline Publish]]
    * [[Persistence]]
    * [[MQTT v5]]
+   * [[logging]]
  * Advanced topics
    * [[automatically sending messages]]
    * [[Sync vs Async]]
