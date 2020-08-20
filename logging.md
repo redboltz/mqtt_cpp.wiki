@@ -56,6 +56,7 @@ Channel describes what kind of message.
 
 #### severity
 ```
-High priority << fatal, error, warning, info, debug, trace >> Low priority.
+High priority                Low priority
+fatal, error, warning, info, debug, trace
 ```
 
