@@ -79,6 +79,9 @@ See https://github.com/redboltz/mqtt_cpp/blob/be306b3d59e285368f7086d8ef04af3fc5
 
 You can define your own MQTT_LOG before include mqtt_cpp headers.
 
+Similarly, mqtt_cpp defines `MQTT_ADD_VALUE(name, value)` to pass named value to the logger.
+You can define your own MQTT_ADD_VALUE before include mqtt_cpp headers.
+
 I personally don't recommend this way. Boost.Log is very flexible. You can setup as follows:
 
 ```
