@@ -1,6 +1,11 @@
 # Logging
 mqtt_cpp outputs log messages using Boost.Log.
 
+## Compile option
+You need to add the following compile option to use logging functionality.
+
+`-DMQTT_USE_LOG -DBOOST_LOG_DYN_LINK -lboost_log -lboost_filesystem -lboost_thread`
+
 ## Setup
 By default, mqtt_cpp use the default Boost.Log settings.
 Custom setup is usually convenient.
@@ -82,7 +87,7 @@ mqtt_cpp --> Boost.Log --> Boost.Log sync adaptor for your custom logger
 See https://www.boost.org/libs/log/doc/html/log/extension.html#log.extension.sinks
 
 ## Disabling log at the compile time
-To disable all logs, see [MQTT_DISABLE_LOG](Config#mqtt_disable_log)
+To disable all logs, remove `-DMQTT_USE_LOG` option.
 
 You can disable less than specific severity level logs. 
 
