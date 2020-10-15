@@ -11,6 +11,9 @@ If you define MQTT_USE_WS macro, mqtt_cpp supports WebSocket using [Beast](https
 
 **Update:** Since the Boost Libraries version 1.66.0, it contains the Beast.
 
+## MQTT_USE_STR_CHECK
+If you define MQTT_USE_STR_CHECK, mqtt_cpp checks UTF8 string validation at the place MQTT spec required.
+
 ## MQTT_USE_LOG
 If you define MQTT_USE_LOG, then mqtt_cpp outputs log messages using Boost.Log. 
 
