@@ -13,15 +13,15 @@ template <typename UpperCamelCase>
 class snake_case {
 public:
     void snake_case() {
-        if (condition1) {
+        if (condition1) { // whitespace after if and between ) and {
             // ...
         }
-        else {
+        else {            // don't } else { 
             // ...
         }
 
         switch (condition2) {
-        case 1:
+        case 1:           // case indent level is same as switch
             // ...
             break;
         case 2:
@@ -31,6 +31,9 @@ public:
             int local_variable = 1;
             // ...
         } break;
+        }
+
+        for (auto const& e : collection) { // whitespace after for , & is connected with type not variable, whitespace before and after :
         }
     }
 private:
