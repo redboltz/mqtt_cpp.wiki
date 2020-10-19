@@ -33,7 +33,8 @@ public:
         } break;
         }
 
-        for (auto const& e : collection) { // whitespace after for , & is connected with type not variable, whitespace before and after :
+        // whitespace after for , & is connected with type not variable, whitespace before and after :
+        for (auto const& e : collection) { 
         }
     }
 private:
