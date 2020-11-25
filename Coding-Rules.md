@@ -70,15 +70,16 @@ Immediate invoking lambda expression is more preferred than conditional operator
 If the types of return values are different, the lambda expression can declare the return type explicitly.
 
 ```cpp
-auto r = [&]() -> int {
-    if (cond1 == 0) {
-        if (cond2 == 0) {
-            return 100;
+auto r = 
+    [&]() -> int {
+        if (cond1 == 0) {
+            if (cond2 == 0) {
+                return 100;
+            }
+            return 200;
         }
-        return 200;
-    }
-    return 300;
-} ();
+        return 300;
+    } ();
 ```
 
 Equivalent conditional operator. It is complicated.
@@ -91,3 +92,32 @@ int r = cond1 == 0 ? cond2 == 0 ? 100
 
 If the expression is simple enough, you can use conditional operator.
 
+## Details of lambda expression
+
+If the lambda expression has long capture list and/or long parameter list, write as follows:
+
+```cpp
+auto lambda =
+    [.................](.................) {
+    };
+```
+
+If the lambda expression is called in the function, then you can use `[&]` capture.
+
+```cpp
+void foo() {
+    auto lambda = [&] {};
+    // ...
+    lambda();
+}
+```
+
+However, if the lambda expression is called after the function is finished, then you need to use explicit capture list. It is typical situation on asynchronous API callback.
+
+```cpp
+void foo(int& i) {
+    auto lambda = [&i] {};
+    // ...
+    as::post(ioc, lambda);
+}
+```
