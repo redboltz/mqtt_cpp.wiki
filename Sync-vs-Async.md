@@ -18,7 +18,7 @@ The `connect()` function do many things.
  * Until v7.0.0, if error occurred at the step 1 to 5 and after the step 5, then error handler is called.
  * Since v8.0.0,
    * if error occurred at the step 1 to 4, 
-     * if connect is called with boost::system::error_code` then set the error code.
+     * if `connect()` is called with `boost::system::error_code` argument then set the error code to the argument.
      * Otherwise the exception that holds error_code is thrown.
    * if error occurred after the step 5, then error handler is called.
 
