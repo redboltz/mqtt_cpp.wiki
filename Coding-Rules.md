@@ -44,6 +44,8 @@ private:
 } // namespace snake_case
 ```
 
+Indent is four spaces, please don't use TAB.
+
 ## Don't use negative comparison with else.
 
 If condition has an else clause, condition should be positive. This rule is applied not only MACRO but also normal `if-else`.
