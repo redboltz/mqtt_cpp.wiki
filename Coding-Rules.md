@@ -102,6 +102,14 @@ If the lambda expression has long capture list and/or long parameter list, write
 auto lambda =
     [.................](.................) {
     };
+
+// or
+
+auto lambda =
+    [.................]
+    (.................) {
+    };
+
 ```
 
 If the lambda expression is called in the function, then you can use `[&]` capture.
