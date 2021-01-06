@@ -124,7 +124,7 @@ void foo(int& i) {
 }
 ```
 
-## Choose variable type policy
+## Choosing variable type policy
 Please respect the order.
 1. Basically use the value. `foo f;`.
 2. If the value should be nullable, then use `MQTT_NS::optional`. `MQTT_NS::optional<foo> f`.
