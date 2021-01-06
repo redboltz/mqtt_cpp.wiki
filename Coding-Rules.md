@@ -123,3 +123,11 @@ void foo(int& i) {
     as::post(ioc, lambda);
 }
 ```
+
+## Choose variable type policy
+Please respect the order.
+1. Basically use the value. `foo f;`.
+2. If the value should be nullable, then use `MQTT_NS::optional`. `MQTT_NS::optional<foo> f`.
+   In order to lazy initalize, use `f.emplace(...)`.
+3. If there is convincible reason to locate the value to the heap, then use `std::unique_ptr<foo> f`. Don't use `std::shared_ptr<foo>`.
+4. If and only if reference counting pattern is required, then use `std::shared_ptr<foo> f`.
