@@ -152,55 +152,55 @@ When you want to receive property, you need to use `mqtt::visit()` as follows:
             for (auto const& p : props) {
                 mqtt::visit(
                     mqtt::make_lambda_visitor<void>(
-                        [&](mqtt::v5::property::session_expiry_interval::recv const& t) {
+                        [&](mqtt::v5::property::session_expiry_interval const& t) {
                             std::cout << "[client] prop: session_expiry_interval: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::receive_maximum::recv const& t) {
+                        [&](mqtt::v5::property::receive_maximum const& t) {
                             std::cout << "[client] prop: receive_maximum: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::maximum_qos::recv const& t) {
+                        [&](mqtt::v5::property::maximum_qos const& t) {
                             std::cout << "[client] prop: maximum_qos: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::retain_available::recv const& t) {
+                        [&](mqtt::v5::property::retain_available const& t) {
                             std::cout << "[client] prop: retain_available: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::maximum_packet_size::recv const& t) {
+                        [&](mqtt::v5::property::maximum_packet_size const& t) {
                             std::cout << "[client] prop: maximum_packet_size: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::assigned_client_identifier::recv const& t) {
+                        [&](mqtt::v5::property::assigned_client_identifier const& t) {
                             std::cout << "[client] prop: assigned_client_identifier_ref: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::topic_alias_maximum::recv const& t) {
+                        [&](mqtt::v5::property::topic_alias_maximum const& t) {
                             std::cout << "[client] prop: topic_alias_maximum: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::reason_string::recv const& t) {
+                        [&](mqtt::v5::property::reason_string const& t) {
                             std::cout << "[client] prop: reason_string_ref: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::user_property::recv const& t) {
+                        [&](mqtt::v5::property::user_property const& t) {
                             std::cout << "[client] prop: user_property_ref: " << t.key() << ":" << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::wildcard_subscription_available::recv const& t) {
+                        [&](mqtt::v5::property::wildcard_subscription_available const& t) {
                             std::cout << "[client] prop: wildcard_subscription_available: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::subscription_identifier_available::recv const& t) {
+                        [&](mqtt::v5::property::subscription_identifier_available const& t) {
                             std::cout << "[client] prop: subscription_identifier_available: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::shared_subscription_available::recv const& t) {
+                        [&](mqtt::v5::property::shared_subscription_available const& t) {
                             std::cout << "[client] prop: shared_subscription_available: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::server_keep_alive::recv const& t) {
+                        [&](mqtt::v5::property::server_keep_alive const& t) {
                             std::cout << "[client] prop: server_keep_alive: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::response_information::recv const& t) {
+                        [&](mqtt::v5::property::response_information const& t) {
                             std::cout << "[client] prop: response_information_ref: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::server_reference::recv const& t) {
+                        [&](mqtt::v5::property::server_reference const& t) {
                             std::cout << "[client] prop: server_reference_ref: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::authentication_method::recv const& t) {
+                        [&](mqtt::v5::property::authentication_method const& t) {
                             std::cout << "[client] prop: authentication_method_ref: " << t.val() << std::endl;
                         },
-                        [&](mqtt::v5::property::authentication_data::recv const& t) {
+                        [&](mqtt::v5::property::authentication_data const& t) {
                             std::cout << "[client] prop: authentication_data_ref: " << t.val() << std::endl;
                         },
                         [&](auto&& ...) {
@@ -216,6 +216,3 @@ When you want to receive property, you need to use `mqtt::visit()` as follows:
             return true;
         });
 ```
-
-You need to add `::recv` to non reference property_type. If the property type has corresponding reference type, then `::recv` is a type alias of the reference type. Otherwise, `::recv` is a type alias of the property type itself. User don't need to care this mechanism. Simply add `::recv` after property type.
-
