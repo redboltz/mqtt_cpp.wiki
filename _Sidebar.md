@@ -8,6 +8,7 @@
    * [[Persistence]]
    * [[MQTT v5]]
    * [[logging]]
+   * [[reconnect]]
  * Advanced topics
    * [[automatically sending messages]]
    * [[Sync vs Async]]
