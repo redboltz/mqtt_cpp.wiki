@@ -13,6 +13,7 @@ Here is the minimal leveldb wrapper.
 
 #include <string>
 #include <memory>
+#include <stdexcept>
 #include <leveldb/db.h>
 
 
@@ -96,17 +97,16 @@ Here is persistent client code:
 
 int main() {
     boost::asio::io_context ioc;
-    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
 
     c->set_client_id("cid1");
     c->set_clean_session(false);
 
     c->set_connack_handler(
-        [&c](bool sp, std::uint8_t connack_return_code) {
+        [&c](bool sp, mqtt::connect_return_code connack_return_code){
             std::cout << "Connack handler called" << std::endl;
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
-            std::cout << "Connack Return Code: "
-                      << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
+            std::cout << "Connack Return Code: " << connack_return_code << std::endl;
             std::cout << "Do you publish new packet? [y/n]" << std::endl;
             char input;
             std::cin >> input;
@@ -191,7 +191,7 @@ int main() {
     for (auto const& e : buf) {
         // restore payload
         auto pos = e.second.find_first_of(':');
-        c->restore_serialized_message(e.first, e.second.begin() + pos + 1, e.second.end());
+        c->restore_serialized_message(e.second.begin() + pos + 1, e.second.end());
     }
     c->connect();
 
@@ -292,7 +292,7 @@ http://redboltz.github.io/contents/mqtt/classmqtt_1_1endpoint.html#a27bcb5ad4b12
     for (auto const& e : buf) {
         // restore payload
         auto pos = e.second.find_first_of(':');
-        c->restore_serialized_message(e.first, e.second.begin() + pos + 1, e.second.end());
+        c->restore_serialized_message(e.second.begin() + pos + 1, e.second.end());
     }
 ```
 
@@ -303,6 +303,7 @@ Here is the whole code:
 
 #include <string>
 #include <memory>
+#include <stdexcept>
 #include <leveldb/db.h>
 
 
@@ -383,17 +384,16 @@ private:
 
 int main() {
     boost::asio::io_context ioc;
-    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
 
     c->set_client_id("cid1");
     c->set_clean_session(false);
 
     c->set_connack_handler(
-        [&c](bool sp, std::uint8_t connack_return_code) {
+        [&c](bool sp, mqtt::connect_return_code connack_return_code){
             std::cout << "Connack handler called" << std::endl;
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
-            std::cout << "Connack Return Code: "
-                      << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
+            std::cout << "Connack Return Code: " << connack_return_code << std::endl;
             std::cout << "Do you publish new packet? [y/n]" << std::endl;
             char input;
             std::cin >> input;
@@ -478,7 +478,7 @@ int main() {
     for (auto const& e : buf) {
         // restore payload
         auto pos = e.second.find_first_of(':');
-        c->restore_serialized_message(e.first, e.second.begin() + pos + 1, e.second.end());
+        c->restore_serialized_message(e.second.begin() + pos + 1, e.second.end());
     }
     c->connect();
 
@@ -489,12 +489,12 @@ int main() {
 When you compile the code, you need to add `-lleveldb` option.
 
 ```cpp
-clang++ -std=c++14 -D MQTT_NO_TLS -I path_to_mqtt_cpp persistent.cpp -lboost_system -lpthread -lleveldb
+clang++ -std=c++14 -I path_to_mqtt_cpp persistent.cpp -lboost_system -lpthread -lleveldb
 ```
 
 Test the program.
 
-First, run [[Simple Subscriber]].
+## First, run [[Simple Subscriber]].
 
 Then you got the following output:
 
@@ -506,7 +506,7 @@ suback received. packet_id: 2
 subscribe success: exactly_once
 ```
 
-Run the program.
+## Run the program.
 
 Then you got the following output:
 
@@ -547,7 +547,7 @@ terminate called without an active exception
 [1]    5371 abort (core dumped)  ./a.out
 ```
 
-Then run the program again.
+## Then run the program again.
 
 Simple Subscriber output:
 
