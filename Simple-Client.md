@@ -30,7 +30,7 @@ Set handlers.
 
 ```cpp
     c->set_connack_handler(
-        [](bool sp, std::uint8_t connack_return_code) {
+        [](bool sp, mqtt::connect_return_code connack_return_code){
             return true;
         }
     );
@@ -59,16 +59,16 @@ Set handlers.
         }
     );
     c->set_suback_handler(
-        [](std::uint16_t packet_id, std::vector<boost::optional<std::uint8_t>> results) {
+        [](std::uint16_t packet_id, std::vector<mqtt::suback_return_code> results){
             return true;
         }
     );
     c->set_publish_handler(
         []
-        (std::uint8_t header,
-         boost::optional<std::uint16_t> packet_id,
-         std::string topic_name,
-         std::string contents) {
+        (mqtt::optional<std::uint16_t> packet_id,
+         mqtt::publish_options pubopts,
+         mqtt::buffer topic_name,
+         mqtt::buffer contents) {
             return true;
         }
     );
@@ -89,38 +89,32 @@ Run io_context.
 
 Actual connection is executed from `ioc.run()`.
 
-Implement the contents of connack_handler. Any mqtt operation need to wait establishing the connection. So connack_handler is the start point of the mqtt operation. In this tutorial, subscribe `topic1`.
+Implement the contents of connack_handler. Any mqtt operation need to wait establishing the connection. So connack_handler is the start point of the mqtt operation. In this tutorial, subscribe `mqtt_cpp_topic1`.
 
 ```cpp
     c->set_connack_handler(
-        [&c](bool sp, std::uint8_t connack_return_code) {
+        [&c](bool sp, mqtt::connect_return_code connack_return_code){
             std::cout << "Connack handler called" << std::endl;
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
-            std::cout << "Connack Return Code: "
-                      << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
+            std::cout << "Connack Return Code: " << connack_return_code << std::endl;
             if (connack_return_code == mqtt::connect_return_code::accepted) {
-                c->subscribe("topic1", mqtt::qos::at_most_once);
+                c->subscribe("mqtt_cpp_topic1", mqtt::qos::at_most_once);
             }
             return true;
         }
     );
 ```
 
-Implement the contents of suback_handler. In this tutorial, publish a message `test1` to `topic1`.
+Implement the contents of suback_handler. In this tutorial, publish a message `test1` to `mqtt_cpp_topic1`.
 
 ```cpp
     c->set_suback_handler(
-        [&c](std::uint16_t packet_id, std::vector<boost::optional<std::uint8_t>> results) {
+        [&c](std::uint16_t packet_id, std::vector<mqtt::suback_return_code> results){
             std::cout << "suback received. packet_id: " << packet_id << std::endl;
             for (auto const& e : results) {
-                if (e) {
-                    std::cout << "subscribe success: " << mqtt::qos::to_str(*e) << std::endl;
-                }
-                else {
-                    std::cout << "subscribe failed" << std::endl;
-                }
+                std::cout << "subscribe result: " << e << std::endl;
             }
-            c->publish("topic1", "test1", mqtt::qos::at_most_once);
+            c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_most_once);
             return true;
         }
     );
@@ -201,13 +195,12 @@ int main() {
     c->set_clean_session(true);
 
     c->set_connack_handler(
-        [&c](bool sp, std::uint8_t connack_return_code) {
+        [&c](bool sp, mqtt::connect_return_code connack_return_code){
             std::cout << "Connack handler called" << std::endl;
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
-            std::cout << "Connack Return Code: "
-                      << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
+            std::cout << "Connack Return Code: " << connack_return_code << std::endl;
             if (connack_return_code == mqtt::connect_return_code::accepted) {
-                c->subscribe("topic1", mqtt::qos::at_most_once);
+                c->subscribe("mqtt_cpp_topic1", mqtt::qos::at_most_once);
             }
             return true;
         }
@@ -237,30 +230,25 @@ int main() {
         }
     );
     c->set_suback_handler(
-        [&c](std::uint16_t packet_id, std::vector<boost::optional<std::uint8_t>> results) {
+        [&c](std::uint16_t packet_id, std::vector<mqtt::suback_return_code> results){
             std::cout << "suback received. packet_id: " << packet_id << std::endl;
             for (auto const& e : results) {
-                if (e) {
-                    std::cout << "subscribe success: " << mqtt::qos::to_str(*e) << std::endl;
-                }
-                else {
-                    std::cout << "subscribe failed" << std::endl;
-                }
+                std::cout << "subscribe result: " << e << std::endl;
             }
-            c->publish("topic1", "test1", mqtt::qos::at_most_once);
+            c->publish("mqtt_cpp_topic1", "test1", mqtt::qos::at_most_once);
             return true;
         }
     );
     c->set_publish_handler(
         [&c]
-        (std::uint8_t header,
-         boost::optional<std::uint16_t> packet_id,
-         std::string topic_name,
-         std::string contents) {
-            std::cout << "publish received. "
-                      << "dup: " << std::boolalpha << mqtt::publish::is_dup(header)
-                      << " pos: " << mqtt::qos::to_str(mqtt::publish::get_qos(header))
-                      << " retain: " << mqtt::publish::is_retain(header) << std::endl;
+        (mqtt::optional<std::uint16_t> packet_id,
+         mqtt::publish_options pubopts,
+         mqtt::buffer topic_name,
+         mqtt::buffer contents) {
+            std::cout << "publish received."
+                      << " dup: "    << pubopts.get_dup()
+                      << " qos: "    << pubopts.get_qos()
+                      << " retain: " << pubopts.get_retain() << std::endl;
             if (packet_id)
                 std::cout << "packet_id: " << *packet_id << std::endl;
             std::cout << "topic_name: " << topic_name << std::endl;
