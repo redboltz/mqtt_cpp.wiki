@@ -122,16 +122,9 @@ string and binary type properties has corresponding reference types. For example
 
     // prepare connect properties
     std::vector<mqtt::v5::property_variant> con_ps {
-        mqtt::v5::property::session_expiry_interval(0x12345678UL),
-        mqtt::v5::property::receive_maximum(0x1234U),
-        mqtt::v5::property::maximum_packet_size(0x12345678UL),
         mqtt::v5::property::topic_alias_maximum(0x1234U),
-        mqtt::v5::property::request_response_information(true),
-        mqtt::v5::property::request_problem_information(false),
         mqtt::v5::property::user_property("key1", "val1"),
-        mqtt::v5::property::user_property("key2", "val2"),
-        mqtt::v5::property::authentication_method("test authentication method"),
-        mqtt::v5::property::authentication_data("test authentication data")
+        mqtt::v5::property::user_property("key2", "val2")
     };
 
     // Connect with properties
@@ -150,7 +143,7 @@ When you want to receive property, you need to use `mqtt::visit()` as follows:
 
     c->set_v5_connack_handler( // use v5 handler
         [&c]
-        (bool sp, std::uint8_t reason_code, std::vector<mqtt::v5::property_variant> props){
+        (bool sp, mqtt::v5::connect_reason_code reason_code, mqtt::v5::properties props){
             std::cout << "[client] Connack handler called" << std::endl;
             std::cout << "[client] Clean Session: " << std::boolalpha << sp << std::endl;
             std::cout << "[client] Connect Reason Code: "
