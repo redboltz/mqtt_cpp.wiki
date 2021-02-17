@@ -158,12 +158,9 @@ Connack handler called
 Session Present: false
 Connack Return Code: accepted
 suback received. packet_id: 1
-subscribe success: at_most_once
-publish received. dup: false pos: at_most_once retain: true
-topic_name: topic1
-contents: helloThere
-publish received. dup: false pos: at_most_once retain: false
-topic_name: topic1
+subscribe result: success_maximum_qos_0
+publish received. dup: no qos: at_most_once retain: no
+topic_name: mqtt_cpp_topic1
 contents: test1
 ```
 
@@ -172,9 +169,9 @@ test.mosquitto.org is public test server. `topic1` might has retained data.
 In the above result,
 
 ```
-publish received. dup: false pos: at_most_once retain: true
-topic_name: topic1
-contents: helloThere
+publish received. dup: no qos: at_most_once retain: no
+topic_name: mqtt_cpp_topic1
+contents: test1
 ```
 
 is retained data.
