@@ -76,10 +76,12 @@ There are three points to reconnect.
 
 1. Error before MQTT connection is established. It is typically happened by TCP TLS WebSocket layer error.
    This error is reported by `connect(ec)` error code. If you don't pass the `ec` then `connect()` throws exception.
+   You can test it by replacing `"test.mosquitto.org"` with invalid host name.
 2. Gracefully disconnected by the broker after MQTT connection established.
    This is reported by `set_close_handler()`.
 3. Connection error is happened after MQTT connection established.
    This is reported by `set_error_handler()`.
+   You can test it by executing `sudo ip link set down eth0`. `eth0` is network device name. You can recover the network connection by `sudo ip link set up eth0`. You can know your network device name by `ls /sys/class/net`.
 
 ```cpp
     boost::asio::steady_timer tim(ioc);
@@ -107,4 +109,3 @@ There are three points to reconnect.
 ```
 
 This is reconnecting code. The error situation usually continues several seconds. So this code wait 3 seconds before trying reconnect. The reconnect method is very simple. Call `connect()` as the same as the first connection.
-
