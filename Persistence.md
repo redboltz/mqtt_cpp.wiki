@@ -518,7 +518,7 @@ Connack Return Code: accepted
 Do you publish new packet? [y/n]
 ```
 
-Press `y` and enter key to publish.
+**Enter `y` and enter key to publish.**
 
 Simple Subscriber output:
 
@@ -537,7 +537,7 @@ add:1
 Do you shutdown the process here? [y/n]
 ```
 
-Press `y` and enter key. to shutdown.
+**Enter `y` and enter key. to shutdown.**
 
 Then the program is terminated
 
@@ -558,7 +558,7 @@ topic_name: mqtt_cpp_topic1
 contents: test1
 ```
 
-Enter `n` twice to the program.
+**Enter `n` twice to the program.**
 
 ```
 restore
