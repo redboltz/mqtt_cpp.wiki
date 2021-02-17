@@ -55,7 +55,6 @@ int main() {
                 std::cout << "packet_id: " << *packet_id << std::endl;
             std::cout << "topic_name: " << topic_name << std::endl;
             std::cout << "contents: " << contents << std::endl;
-            c->disconnect();
             return true;
         }
     );
