@@ -10,17 +10,16 @@ Here is the code example:
 
 int main() {
     boost::asio::io_context ioc;
-    auto c = mqtt::make_sync_client(ioc, "test.mosquitto.org", 1883);
+    auto c = mqtt::make_client(ioc, "test.mosquitto.org", 1883);
 
     c->set_client_id("cid1");
     c->set_clean_session(false);
 
     c->set_connack_handler(
-        [&c](bool sp, std::uint8_t connack_return_code) {
+        [](bool sp, mqtt::connect_return_code connack_return_code){
             std::cout << "Connack handler called" << std::endl;
             std::cout << "Session Present: " << std::boolalpha << sp << std::endl;
-            std::cout << "Connack Return Code: "
-                      << mqtt::connect_return_code_to_str(connack_return_code) << std::endl;
+            std::cout << "Connack Return Code: " << connack_return_code << std::endl;
             return true;
         }
     );
@@ -55,9 +54,9 @@ Simple Subscriber output:
 Connack handler called
 Session Present: false
 Connack Return Code: accepted
-suback received. packet_id: 2
-subscribe success: exactly_once
-publish received. dup: false pos: at_least_once retain: false
+suback received. packet_id: 1
+subscribe result: success_maximum_qos_2
+publish received. dup: no qos: at_least_once retain: no
 packet_id: 1
 topic_name: mqtt_cpp_topic1
 contents: test1
