@@ -9,6 +9,7 @@ Welcome to the mqtt_cpp wiki!
    * [[Persistence]]
    * [[MQTT v5]]
    * [[logging]]
+   * [[reconnect]]
  * Advanced topics
    * [[automatically sending messages]]
    * [[Sync vs Async]]
