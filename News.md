@@ -1,4 +1,5 @@
 # News
+## See https://github.com/redboltz/mqtt_cpp/blob/master/CHANGELOG.md
 ## [v7.0.1](https://github.com/redboltz/mqtt_cpp/releases/tag/v7.0.1) has been released
   * Fixed packet_id leak on QoS2 publish. (backported) (#541, #542, #543)
 ## [v6.0.7](https://github.com/redboltz/mqtt_cpp/releases/tag/v6.0.7) has been released
