@@ -84,8 +84,11 @@ The storing packet has the recovered topic, and remove TopicAlias from the stori
 Then send the original packet.
 At the step8, resending packet is the stored packet. So it has topic and doesn't have TopicAlias. No protocol error.
 
-##### Automatic Topic Alias replacing
+----
 
+#### Sending Topic Alias
+
+##### Automatic Topic Alias replacing
 
 If the endpoint calls the member function [`set_auto_replace_topic_alias_send()`](https://github.com/redboltz/mqtt_cpp/blob/0edd93edfb3270cfd4435571a3e4440c6a9bb25b/include/mqtt/endpoint.hpp#L872-L882) then the endpoint adds existing mapped topic alias and replaces topic with empty string automatically.
 
@@ -121,3 +124,5 @@ The broker returns CONNACK (TopicAliasMaximum:3)
 
 Also user can manually register topic-alias pair using PUBLISH topic:'some', ta:X. It works well with automatic topic alias mapping.
 
+#### Receiving Topic Alias
+mqtt_cpp automatically complements topic from alias on receiving PUBLISH packet. User doesn't need to manage topic alias map.
