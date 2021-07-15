@@ -11,6 +11,7 @@ Welcome to the mqtt_cpp wiki!
    * [[logging]]
    * [[reconnect]]
  * Advanced topics
+   * [[automatic topic alias management]]
    * [[automatically sending messages]]
    * [[Sync vs Async]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
