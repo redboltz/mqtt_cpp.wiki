@@ -125,4 +125,10 @@ The broker returns CONNACK (TopicAliasMaximum:3)
 Also user can manually register topic-alias pair using PUBLISH topic:'some', ta:X. It works well with automatic topic alias mapping.
 
 #### Receiving Topic Alias
+In order to enable Topic Alias, you need to call [`set_topic_alias_maximum()`](https://redboltz.github.io/contents/mqtt/classMQTT__NS_1_1endpoint.html#a4f0e3cba6f71618657350a5589cd0bac). The parameter is capacity. For the limit of MQTT spec, you can use [`mqtt::topic_alias_max`](https://github.com/redboltz/mqtt_cpp/blob/dae4596cb18336df641ed85995ea578bc1da30fd/include/mqtt/constant.hpp#L16). 
+If you call `set_topic_alias_maximum()` with greater than 0 argument, then the client automatically sets topic_alias_maximum property when sending CONNECT packet. The broker's connection automatically sets topic_alias_maximum property when sending CONNACK packet.
+This is recommended way to setup Topic Alias for receiving.
+
+There is alternative way. You can overwrite Topic Alias receiving capacity by manually set topic_alias_maximum property to CONNECT or CONNACK packet. If you do that, you don't need to call `set_topic_alias_maximuum()`.
+
 mqtt_cpp automatically complements topic from alias on receiving PUBLISH packet. User doesn't need to manage topic alias map.
