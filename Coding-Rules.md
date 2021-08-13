@@ -38,13 +38,14 @@ public:
         }
     }
 
-    template <
-        typename T,
-        std::enable_if_t<               // std::enable_if_t is C++14 feature. Use it instead of typename std::enable_if<...>::type
-            std::is_same<T, int>::value // std::is_same_v is C++17 feature. Don't use it.
-        >
+    template <typename SomethingLong>
+    std::enable_if_t< // std::enable_if_t is C++14 feature. Use it instead of typename std::enable_if<...>::type
+        std::is_same< // if the parameters are long, then use this type multi line indent.
+            SomethingLong,
+            int
+        >::value // std::is_same_v is C++17 feature. Don't use it.
     >
-    multi_line_function_template(T t) {
+    multi_line_function_template(SomethingLong v) {
         // ...
     }
 
