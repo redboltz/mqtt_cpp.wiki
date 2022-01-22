@@ -151,3 +151,120 @@ Please respect the order.
    In order to lazy initalize, use `f.emplace(...)`.
 3. If there is convincible reason to locate the value to the heap, then use `std::unique_ptr<foo> f`. Don't use `std::shared_ptr<foo>`.
 4. If and only if reference counting pattern is required, then use `std::shared_ptr<foo> f`.
+
+## Writing JSON
+Please use this formatting rule for JSON
+
+1. User four white spaces to indent.
+2. Insert one white space after `:`.
+3. Use one line to add `,` between objects. It helps copy and paste.
+
+```json
+{
+    "key1": [
+        {
+            "subkey1": "value1",
+            "subkey2": ["value2-1", "value2-2"]
+        }
+        ,
+        {
+            "subkey1": "value1",
+            "subkey2": ["value2-1", "value2-2"]
+        }
+    ]
+    ,
+    "key2": [
+        {
+            "subkey1": "value1",
+            "subkey2": ["value2-1", "value2-2"]
+        }
+    ]
+}
+```
+
+When you insert JSON to the C++ code, please use raw string literals as follows:
+```cpp
+void foo() {
+    std::string json_str = R"*(
+{
+    "key1": [
+        {
+            "subkey1": "value1",
+            "subkey2": ["value2-1", "value2-2"]
+        }
+    ]
+}
+)*";
+    std::cout << json_str << std::endl;
+}
+```
+
+`auth.json` example:
+
+```json
+{
+    "authentication": [
+        {
+            "name": "u1",
+            "method": "sha256",
+            "salt": "salt",
+            "digest": "694073aa885f21f4dc23af70b5d2d30dc115dcfc0c5661113ca8bab2373d741d"
+        }
+        ,
+        {
+            "name": "u2",
+            "method": "client_cert",
+            "field": "CNAME"
+        }
+        ,
+        {
+            "name": "u2",
+            "method": "plain_password",
+            "password": "mypassword"
+        }
+        ,
+        {
+            "name": "anonymous",
+            "method": "anonymous"
+        }
+    ]
+    ,
+    "group": [
+        {
+            "name": "@g1",
+            "members": ["u1", "u2", "anonymous" ]
+        }
+    ]
+    ,
+    "authorization": [
+        {
+            "topic": "#",
+            "type": "allow",
+            "pub": ["@g1"]
+        }
+        ,
+        {
+            "topic": "#",
+            "type": "deny",
+            "sub": ["@g1"]
+        }
+        ,
+        {
+            "topic": "sub/#",
+            "type": "allow",
+            "sub": ["@g1"],
+            "pub": ["@g1"]
+        }
+        ,
+        {
+            "topic": "sub/topic1",
+            "type": "deny",
+            "sub": ["u1", "anonymous"],
+            "pub": ["u1", "anonymous"]
+        }
+    ]
+}
+
+```
+
+When
