@@ -193,6 +193,8 @@ Users can be gived pub/sub access to specific topics. For convenience users can 
 ]
 ````
 
+An internally reserved group name is the @any user group, which matches any user logged in. 
+
 ## Authorization 
 Using the authorization rules, users and groups can be given access to publish and subscribe to topics. Topics can be specified using topic filters, and may include '+' and '#' to match multiple topics. By default a user is not allowed to publish or subscribe any topic. 
 
