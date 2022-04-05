@@ -4,7 +4,15 @@ The mqtt_cpp broker allows access control to limit publish and subscribe to spec
 ````
 # Default configuration for MQTT-CPP Broker
 verbose=1
+certificate=server.crt.pem
+private_key=server.key.pem
 auth_file=auth.json
+
+# Specify the file to use for verification
+verify_file=cacert.pem
+
+# Use common name (CN) as username field for login
+verify_field=CN
 ````
 
 The auth file is in JSON format and specified both authentication (which users are allowed to connect to the broker) and authorization (which topics each user is allowed to publish / subscribe). Finally, for convenience, users can be joined in groups and authorization can be specified on a group basis. 
@@ -115,7 +123,7 @@ echo -n "saltmypassword" | openssl sha256
 
 In this example the salt=salt, and password=mypassword, resulting in the hash=38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad
 
-* **method=client_cert** With this method, the clients certificate is validated. If the client supplies a valid certificate, the CNAME of the certificate is used as username and should match the "name" field in the authentication entry. 
+* **method=client_cert** With this method, the clients certificate is validated. If the client supplies a valid certificate, the specified field in the broker config (verify_field) of the certificate is used as username and should match the "name" field in the authentication entry. Default this is the common name (CN). The certificate of the client is verified using the verify_file. 
 
 An example of a user validated using certificate:
 
