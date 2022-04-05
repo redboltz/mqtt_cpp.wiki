@@ -89,6 +89,14 @@ A complete example of the auth file is given here, different sections are explai
                 "sub": ["u1", "anonymous"],
                 "pub": ["u1", "anonymous"]
             }
+        },
+        {
+            # Allow any user to publish and subscribe to this topic
+            "topic": "sub/any_user",
+            "allow": {
+                "sub": ["@any"],
+                "pub": ["@any"]
+            }
         }
     ]    
 } 
