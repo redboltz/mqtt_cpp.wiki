@@ -9,6 +9,7 @@
    * [[MQTT v5]]
    * [[logging]]
    * [[reconnect]]
+ * [[Authentication and Authorization]]
  * Advanced topics
    * [[automatic topic alias management]]
    * [[automatically sending messages]]
