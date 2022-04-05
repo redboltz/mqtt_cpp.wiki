@@ -36,8 +36,7 @@ A complete example of the auth file is given here, different sections are explai
         {
             # Authenticates user by client certificate
             "name": "u2",
-            "method": "client_cert",
-            "field": "CNAME"
+            "method": "client_cert"
         }
         ,
         {
