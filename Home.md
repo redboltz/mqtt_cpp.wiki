@@ -10,6 +10,7 @@ Welcome to the mqtt_cpp wiki!
    * [[MQTT v5]]
    * [[logging]]
    * [[reconnect]]
+ * [[Authentication and Authorization]]
  * Advanced topics
    * [[automatic topic alias management]]
    * [[automatically sending messages]]
