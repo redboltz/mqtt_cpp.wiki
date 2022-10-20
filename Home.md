@@ -15,6 +15,7 @@ Welcome to the mqtt_cpp wiki!
    * [[automatic topic alias management]]
    * [[automatically sending messages]]
    * [[Sync vs Async]]
+   * [[customize socket]]
    * [[ruduce compilation time]]
  * [Examples](https://github.com/redboltz/mqtt_client_cpp/tree/master/example)
  * [API Reference](https://redboltz.github.io/contents/mqtt/)
